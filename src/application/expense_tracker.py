@@ -29,17 +29,47 @@ class ExpenseTracker:
     def open_expense_file(self, filename:str)->None:
         self._file_persister.open_expense_file(filename)
 
-    def print_expenses(self)->None:
-        self._file_persister.print_expenses()
+    def print_expenses(self, source:str="1")->None:
+        if source == "1":
+            self._file_persister.print_expenses()
+        elif source == "2":
+            database_persister = DatabasePersister()
+            database_persister.print_expenses()
+        else:
+            print("Invalid source option.")
 
-    def filter_by_category(self, category:str)->None:
-        self._file_persister.filter_by_category(category)
+    def filter_by_category(self, category:str, source:str="1")->None:
+        if source == "1":
+            self._file_persister.filter_by_category(category)
+        elif source == "2":
+            database_persister = DatabasePersister()
+            database_persister.filter_by_category(category)
+        else:
+            print("Invalid source option.")
 
-    def filter_by_date_range(self, start_date:str, end_date:str)->None:
-        self._file_persister.filter_by_date_range(start_date, end_date)
+    def filter_by_date_range(self, start_date:str, end_date:str, source:str="1")->None:
+        if source == "1":
+            self._file_persister.filter_by_date_range(start_date, end_date)
+        elif source == "2":
+            database_persister = DatabasePersister()
+            database_persister.filter_by_date_range(start_date, end_date)
+        else:
+            print("Invalid source option.")
 
-    def export_expenses(self, filename:str)->None:
-        self._file_persister.export_expenses(filename)
+    def export_expenses(self, filename:str, source:str="1")->None:
+        if source == "1":
+            self._file_persister.export_expenses(filename)
+        elif source == "2":
+            database_persister = DatabasePersister()
+            database_persister.export_expenses(filename)
+        else:
+            print("Invalid source option.")
 
-    def filter_by_date_and_category(self, start_date:str, end_date:str, category:str)->None:
-        self._file_persister.filter_by_date_and_category(start_date, end_date, category)
+    def filter_by_date_and_category(self, start_date:str, end_date:str, category:str, source:str="1")->None:
+        if source == "1":
+            self._file_persister.filter_by_date_and_category(start_date, end_date, category)
+        elif source == "2":
+            database_persister = DatabasePersister()
+            database_persister.filter_by_date_and_category(start_date, end_date, category)
+        else:
+            print("Invalid source option.")
