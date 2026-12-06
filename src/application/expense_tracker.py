@@ -1,7 +1,7 @@
-
 """Contains definition for ExpenseTracker class."""
 
 from persistence.file_persister import FilePersister
+from persistence.database_persister import DatabasePersister
 
 
 class ExpenseTracker:
@@ -13,8 +13,18 @@ class ExpenseTracker:
     def create_expense_file(self, filename:str)->None:
         self._file_persister.create_expense_file(filename)
 
-    def save_expense(self, expense:dict)->None:
-        self._file_persister.save_expense(expense)
+    def save_expense(self, expense:dict, storage:str="1")->None:
+        if storage == "1":
+            self._file_persister.save_expense(expense)
+        elif storage == "2":
+            database_persister = DatabasePersister()
+            database_persister.save_expense(expense)
+        elif storage == "3":
+            self._file_persister.save_expense(expense)
+            database_persister = DatabasePersister()
+            database_persister.save_expense(expense)
+        else:
+            print("Invalid storage option.")
 
     def open_expense_file(self, filename:str)->None:
         self._file_persister.open_expense_file(filename)
