@@ -2,6 +2,7 @@
 
 import yaml
 import mysql.connector
+import csv
 
 
 class DatabasePersister:
@@ -107,3 +108,60 @@ class DatabasePersister:
 
         cursor.close()
         connection.close()
+
+    def filter_by_date_and_category(self, start_date:str, end_date:str, category:str)->None:
+        connection = self.connect()
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "SELECT expenses.expense_date, categories.category_name, "
+            "expenses.amount FROM expenses "
+            "JOIN categories ON expenses.category_id = categories.category_id"
+        )
+
+        for row in cursor.fetchall():
+            expense = {}
+            expense["date"] = str(row[0])
+            expense["category"] = row[1]
+            expense["amount"] = float(row[2])
+
+            if start_date <= expense["date"] <= end_date:
+                if expense["category"] == category:
+                    print(expense)
+
+        cursor.close()
+        connection.close()
+
+    def export_expenses(self, filename:str)->None:
+        expenses = []
+        connection = self.connect()
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "SELECT expenses.expense_date, categories.category_name, "
+            "expenses.amount FROM expenses "
+            "JOIN categories ON expenses.category_id = categories.category_id"
+        )
+
+        for row in cursor.fetchall():
+            expense = {}
+            expense["date"] = str(row[0])
+            expense["category"] = row[1]
+            expense["amount"] = float(row[2])
+            expenses.append(expense)
+
+        cursor.close()
+        connection.close()
+
+        with open(filename, "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["Date", "Category", "Amount"])
+
+            for expense in expenses:
+                writer.writerow([
+                    expense["date"],
+                    expense["category"],
+                    expense["amount"]
+                ])
+
+        print(f"Expenses exported to {filename}")
