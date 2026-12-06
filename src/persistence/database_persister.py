@@ -43,3 +43,67 @@ class DatabasePersister:
         connection.commit()
         cursor.close()
         connection.close()
+
+    def print_expenses(self)->None:
+        connection = self.connect()
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "SELECT expenses.expense_date, categories.category_name, "
+            "expenses.amount FROM expenses "
+            "JOIN categories ON expenses.category_id = categories.category_id"
+        )
+
+        for row in cursor.fetchall():
+            expense = {}
+            expense["date"] = str(row[0])
+            expense["category"] = row[1]
+            expense["amount"] = float(row[2])
+            print(expense)
+
+        cursor.close()
+        connection.close()
+
+    def filter_by_category(self, category:str)->None:
+        connection = self.connect()
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "SELECT expenses.expense_date, categories.category_name, "
+            "expenses.amount FROM expenses "
+            "JOIN categories ON expenses.category_id = categories.category_id"
+        )
+
+        for row in cursor.fetchall():
+            expense = {}
+            expense["date"] = str(row[0])
+            expense["category"] = row[1]
+            expense["amount"] = float(row[2])
+
+            if expense["category"] == category:
+                print(expense)
+
+        cursor.close()
+        connection.close()
+
+    def filter_by_date_range(self, start_date:str, end_date:str)->None:
+        connection = self.connect()
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "SELECT expenses.expense_date, categories.category_name, "
+            "expenses.amount FROM expenses "
+            "JOIN categories ON expenses.category_id = categories.category_id"
+        )
+
+        for row in cursor.fetchall():
+            expense = {}
+            expense["date"] = str(row[0])
+            expense["category"] = row[1]
+            expense["amount"] = float(row[2])
+
+            if start_date <= expense["date"] <= end_date:
+                print(expense)
+
+        cursor.close()
+        connection.close()
