@@ -9,6 +9,7 @@ class CliUserInterface:
     def __init__(self):
         self._expense_tracker = ExpenseTracker()
 
+
     def run(self) -> None:
         """Runs the Expense Tracker application."""
         while True:
@@ -43,7 +44,8 @@ class CliUserInterface:
             elif choice == "9":
                 self.filter_by_date_and_category()
 
-    def display_menu(self)->None:
+
+    def display_menu(self) -> None:
         print("\nExpense Tracker")
         print("1. Create Expense File")
         print("2. Open Expense File")
@@ -55,11 +57,13 @@ class CliUserInterface:
         print("8. Filter Expenses by Date Range")
         print("9. Filter Expenses by Date and Category")
 
-    def create_expense_file(self)->None:
+
+    def create_expense_file(self) -> None:
         filename = input("Enter expense filename: ")
         self._expense_tracker.create_expense_file(filename)
 
-    def enter_expense(self)->None:
+
+    def enter_expense(self) -> None:
         expense = {}
         expense["date"] = input("Enter expense date (YYYY-MM-DD): ")
         expense["category"] = input("Enter expense category: ")
@@ -73,28 +77,67 @@ class CliUserInterface:
         storage = input("Enter storage choice: ")
         self._expense_tracker.save_expense(expense, storage)
 
-    def open_expense_file(self)->None:
+
+    def open_expense_file(self) -> None:
         filename = input("Enter expense filename: ")
         self._expense_tracker.open_expense_file(filename)
 
-    def print_expenses(self)->None:
-        self._expense_tracker.print_expenses()
 
-    def filter_by_category(self)->None:
+    def print_expenses(self) -> None:
+        print("\nPrint Expenses From:")
+        print("1. File")
+        print("2. Database")
+
+        source = input("Enter source choice: ")
+        self._expense_tracker.print_expenses(source)
+
+
+    def filter_by_category(self) -> None:
         category = input("Enter expense category to filter: ")
-        self._expense_tracker.filter_by_category(category)
 
-    def filter_by_date_range(self)->None:
+        print("\nFilter Expenses From:")
+        print("1. File")
+        print("2. Database")
+
+        source = input("Enter source choice: ")
+        self._expense_tracker.filter_by_category(category, source)
+
+
+    def filter_by_date_range(self) -> None:
         start_date = input("Enter start date (YYYY-MM-DD): ")
         end_date = input("Enter end date (YYYY-MM-DD): ")
-        self._expense_tracker.filter_by_date_range(start_date, end_date)
 
-    def export_expenses(self)->None:
+        print("\nFilter Expenses From:")
+        print("1. File")
+        print("2. Database")
+
+        source = input("Enter source choice: ")
+        self._expense_tracker.filter_by_date_range(
+            start_date, end_date, source
+        )
+
+
+    def export_expenses(self) -> None:
         filename = input("Enter CSV filename: ")
-        self._expense_tracker.export_expenses(filename)
 
-    def filter_by_date_and_category(self)->None:
+        print("\nExport Expenses From:")
+        print("1. File")
+        print("2. Database")
+
+        source = input("Enter source choice: ")
+        self._expense_tracker.export_expenses(filename, source)
+
+
+    def filter_by_date_and_category(self) -> None:
         start_date = input("Enter start date (YYYY-MM-DD): ")
         end_date = input("Enter end date (YYYY-MM-DD): ")
         category = input("Enter expense category: ")
-        self._expense_tracker.filter_by_date_and_category(start_date, end_date, category)
+
+        print("\nFilter Expenses From:")
+        print("1. File")
+        print("2. Database")
+
+        source = input("Enter source choice: ")
+        self._expense_tracker.filter_by_date_and_category(
+            start_date, end_date, category, source
+        )
