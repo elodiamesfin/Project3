@@ -1,4 +1,3 @@
-
 """Contains definition for CliUserInterface class."""
 
 from application.expense_tracker import ExpenseTracker
@@ -43,7 +42,7 @@ class CliUserInterface:
 
             elif choice == "9":
                 self.filter_by_date_and_category()
-                
+
     def display_menu(self)->None:
         print("\nExpense Tracker")
         print("1. Create Expense File")
@@ -62,15 +61,21 @@ class CliUserInterface:
 
     def enter_expense(self)->None:
         expense = {}
-        expense["date"] = input("Enter expense date: ")
+        expense["date"] = input("Enter expense date (YYYY-MM-DD): ")
         expense["category"] = input("Enter expense category: ")
         expense["amount"] = float(input("Enter expense amount: "))
-        self._expense_tracker.save_expense(expense)
+
+        print("\nSave Expense To:")
+        print("1. File")
+        print("2. Database")
+        print("3. Both File and Database")
+
+        storage = input("Enter storage choice: ")
+        self._expense_tracker.save_expense(expense, storage)
 
     def open_expense_file(self)->None:
         filename = input("Enter expense filename: ")
         self._expense_tracker.open_expense_file(filename)
-
 
     def print_expenses(self)->None:
         self._expense_tracker.print_expenses()
