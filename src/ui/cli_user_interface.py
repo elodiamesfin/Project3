@@ -7,11 +7,12 @@ class CliUserInterface:
     """Defines CliUserInterface Class."""
 
     def __init__(self):
+        """Initialize the Expense Tracker user interface."""
         self._expense_tracker = ExpenseTracker()
 
 
     def run(self) -> None:
-        """Runs the Expense Tracker application."""
+        """Run the Expense Tracker application."""
         while True:
             self.display_menu()
             choice = input("Enter your choice: ")
@@ -46,6 +47,7 @@ class CliUserInterface:
 
 
     def display_menu(self) -> None:
+        """Display the Expense Tracker menu."""
         print("\nExpense Tracker")
         print("1. Create Expense File")
         print("2. Open Expense File")
@@ -59,11 +61,13 @@ class CliUserInterface:
 
 
     def create_expense_file(self) -> None:
+        """Create a new expense file."""
         filename = input("Enter expense filename: ")
         self._expense_tracker.create_expense_file(filename)
 
 
     def enter_expense(self) -> None:
+        """Enter and save an expense."""
         expense = {}
         expense["date"] = input("Enter expense date (YYYY-MM-DD): ")
         expense["category"] = input("Enter expense category: ")
@@ -79,11 +83,13 @@ class CliUserInterface:
 
 
     def open_expense_file(self) -> None:
+        """Open an existing expense file."""
         filename = input("Enter expense filename: ")
         self._expense_tracker.open_expense_file(filename)
 
 
     def print_expenses(self) -> None:
+        """Print expenses from the selected source."""
         print("\nPrint Expenses From:")
         print("1. File")
         print("2. Database")
@@ -93,6 +99,7 @@ class CliUserInterface:
 
 
     def filter_by_category(self) -> None:
+        """Filter expenses by category."""
         category = input("Enter expense category to filter: ")
 
         print("\nFilter Expenses From:")
@@ -104,6 +111,7 @@ class CliUserInterface:
 
 
     def filter_by_date_range(self) -> None:
+        """Filter expenses by date range."""
         start_date = input("Enter start date (YYYY-MM-DD): ")
         end_date = input("Enter end date (YYYY-MM-DD): ")
 
@@ -118,6 +126,7 @@ class CliUserInterface:
 
 
     def export_expenses(self) -> None:
+        """Export expenses to a CSV file."""
         filename = input("Enter CSV filename: ")
 
         print("\nExport Expenses From:")
@@ -129,6 +138,7 @@ class CliUserInterface:
 
 
     def filter_by_date_and_category(self) -> None:
+        """Filter expenses by date range and category."""
         start_date = input("Enter start date (YYYY-MM-DD): ")
         end_date = input("Enter end date (YYYY-MM-DD): ")
         category = input("Enter expense category: ")

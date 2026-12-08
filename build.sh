@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Based on Chapter 11: A Bash Build Script
-# Computer Scripting Techniques with Python by Rick Miller
+# Computer Scripting Techniques with Python Refer to the Book
 # Example 11.1 - Baseline build.sh Script
 # Adapted for Project 3: Expense Tracker with MySQL
 
