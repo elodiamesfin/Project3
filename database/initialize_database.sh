@@ -17,9 +17,13 @@ echo $d
 echo "Running DB Version 1 Scripts..."
 
 mysql \
+    -h "${MYSQL_HOST:-127.0.0.1}" \
+    -P "${MYSQL_TCP_PORT:-8889}" \
     -u root -p \
     < db_version_1/create_database.sql 2>&1 | tee logs/create_database.log
 
 mysql \
+    -h "${MYSQL_HOST:-127.0.0.1}" \
+    -P "${MYSQL_TCP_PORT:-8889}" \
     -u root -p \
     < db_version_1/create_tables.sql 2>&1 | tee logs/create_tables.log
