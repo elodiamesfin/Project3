@@ -7,8 +7,8 @@ set -o pipefail
 echo 'Creating logs directory if it does not already exist...'
 mkdir -p logs
 
-echo 'Deleting old log files if they exist...'
-rm -f logs/*
+echo 'Deleting old initialization log files if they exist...'
+rm -f logs/create_database.log logs/create_tables.log
 
 d=$(date)
 echo $d
