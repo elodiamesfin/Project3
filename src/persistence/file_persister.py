@@ -1,165 +1,71 @@
-"""Contains definition for DatabasePersister class."""
+"""Contains definition for FilePersister class."""
 
-import yaml
-import mysql.connector
+import json
 import csv
 
 
-class DatabasePersister:
-    """Defines DatabasePersister Class."""
+class FilePersister:
+    """Defines FilePersister Class."""
 
     def __init__(self):
-        """Load the database configuration."""
-        with open("config/database.yaml", "r")as f:
-            self._config = yaml.safe_load(f)["database"]
+        """Initialize the active expense file."""
+        self._active_expense_file = ""
 
-    def connect(self):
-        """Connect to the MySQL database."""
-        return mysql.connector.connect(**self._config)
+    def create_expense_file(self, filename:str)->None:
+        """Create a new expense file."""
+        self._active_expense_file = filename
+        print(f"Creating expense file: {filename}")
+        header_dict = {}
+        header_dict["app_name"] = "Expense Tracker"
+        header_dict["version"] = "1.0"
+        with open(filename, "w") as f:
+            f.write(json.dumps(header_dict) + "\n")
 
     def save_expense(self, expense:dict)->None:
-        """Save an expense to the database."""
-        connection = self.connect()
-        cursor = connection.cursor()
+        """Save an expense to the active file."""
+        with open(self._active_expense_file, "a") as f:
+            f.write(json.dumps(expense) + "\n")
 
-        cursor.execute(
-            "SELECT category_id FROM categories WHERE category_name = %s",
-            (expense["category"],)
-        )
-
-        category = cursor.fetchone()
-
-        if category is None:
-            cursor.execute(
-                "INSERT INTO categories (category_name) VALUES (%s)",
-                (expense["category"],)
-            )
-            category_id = cursor.lastrowid
-        else:
-            category_id = category[0]
-
-        cursor.execute(
-            "INSERT INTO expenses (expense_date, category_id, amount) "
-            "VALUES (%s, %s, %s)",
-            (expense["date"], category_id, expense["amount"])
-        )
-
-        connection.commit()
-        cursor.close()
-        connection.close()
+    def open_expense_file(self, filename:str)->None:
+        """Open an existing expense file."""
+        with open(filename, "r") as f:
+            print(f.read())
+        self._active_expense_file = filename
 
     def print_expenses(self)->None:
-        """Print expenses from the database."""
-        connection = self.connect()
-        cursor = connection.cursor()
-
-        cursor.execute(
-            "SELECT expenses.expense_date, categories.category_name, "
-            "expenses.amount FROM expenses "
-            "JOIN categories ON expenses.category_id = categories.category_id"
-        )
-
-        for row in cursor.fetchall():
-            expense = {}
-            expense["date"] = str(row[0])
-            expense["category"] = row[1]
-            expense["amount"] = float(row[2])
-            print(expense)
-
-        cursor.close()
-        connection.close()
+        """Print expenses from the active file."""
+        with open(self._active_expense_file, "r") as f:
+            for line in f:
+                expense = json.loads(line)
+                if "date" in expense:
+                    print(expense)
 
     def filter_by_category(self, category:str)->None:
         """Filter expenses by category."""
-        connection = self.connect()
-        cursor = connection.cursor()
-
-        cursor.execute(
-            "SELECT expenses.expense_date, categories.category_name, "
-            "expenses.amount FROM expenses "
-            "JOIN categories ON expenses.category_id = categories.category_id"
-        )
-
-        for row in cursor.fetchall():
-            expense = {}
-            expense["date"] = str(row[0])
-            expense["category"] = row[1]
-            expense["amount"] = float(row[2])
-
-            if expense["category"] == category:
-                print(expense)
-
-        cursor.close()
-        connection.close()
+        with open(self._active_expense_file, "r") as f:
+            for line in f:
+                expense = json.loads(line)
+                if "category" in expense:
+                    if expense["category"] == category:
+                        print(expense)
 
     def filter_by_date_range(self, start_date:str, end_date:str)->None:
         """Filter expenses by date range."""
-        connection = self.connect()
-        cursor = connection.cursor()
-
-        cursor.execute(
-            "SELECT expenses.expense_date, categories.category_name, "
-            "expenses.amount FROM expenses "
-            "JOIN categories ON expenses.category_id = categories.category_id"
-        )
-
-        for row in cursor.fetchall():
-            expense = {}
-            expense["date"] = str(row[0])
-            expense["category"] = row[1]
-            expense["amount"] = float(row[2])
-
-            if start_date <= expense["date"] <= end_date:
-                print(expense)
-
-        cursor.close()
-        connection.close()
-
-    def filter_by_date_and_category(self, start_date:str, end_date:str, category:str)->None:
-        """Filter expenses by date range and category."""
-        connection = self.connect()
-        cursor = connection.cursor()
-
-        cursor.execute(
-            "SELECT expenses.expense_date, categories.category_name, "
-            "expenses.amount FROM expenses "
-            "JOIN categories ON expenses.category_id = categories.category_id"
-        )
-
-        for row in cursor.fetchall():
-            expense = {}
-            expense["date"] = str(row[0])
-            expense["category"] = row[1]
-            expense["amount"] = float(row[2])
-
-            if start_date <= expense["date"] <= end_date:
-                if expense["category"] == category:
-                    print(expense)
-
-        cursor.close()
-        connection.close()
+        with open(self._active_expense_file, "r") as f:
+            for line in f:
+                expense = json.loads(line)
+                if "date" in expense:
+                    if start_date <= expense["date"] <= end_date:
+                        print(expense)
 
     def export_expenses(self, filename:str)->None:
-        """Export database expenses to a CSV file."""
+        """Export expenses to a CSV file."""
         expenses = []
-        connection = self.connect()
-        cursor = connection.cursor()
-
-        cursor.execute(
-            "SELECT expenses.expense_date, categories.category_name, "
-            "expenses.amount FROM expenses "
-            "JOIN categories ON expenses.category_id = categories.category_id"
-        )
-
-        for row in cursor.fetchall():
-            expense = {}
-            expense["date"] = str(row[0])
-            expense["category"] = row[1]
-            expense["amount"] = float(row[2])
-            expenses.append(expense)
-
-        cursor.close()
-        connection.close()
+        with open(self._active_expense_file, "r") as f:
+            for line in f:
+                expense = json.loads(line)
+                if "date" in expense:
+                    expenses.append(expense)
 
         with open(filename, "w", newline="") as f:
             writer = csv.writer(f)
@@ -173,3 +79,13 @@ class DatabasePersister:
                 ])
 
         print(f"Expenses exported to {filename}")
+
+    def filter_by_date_and_category(self, start_date:str, end_date:str, category:str)->None:
+        """Filter expenses by date range and category."""
+        with open(self._active_expense_file, "r") as f:
+            for line in f:
+                expense = json.loads(line)
+                if "date" in expense and "category" in expense:
+                    if start_date <= expense["date"] <= end_date:
+                        if expense["category"] == category:
+                            print(expense)
