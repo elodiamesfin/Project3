@@ -1,7 +1,6 @@
 database:
-  host: localhost
+  host: 127.0.0.1
   port: 8889
   user: root
   password: YOUR_PASSWORD
   database: expense_tracker
-  unix_socket: /Applications/MAMP/tmp/mysql/mysql.sock

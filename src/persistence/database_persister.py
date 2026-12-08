@@ -1,23 +1,24 @@
 """Contains definition for DatabasePersister class."""
 
-import yaml
-import mysql.connector
 import csv
+
+import mysql.connector
 
 
 class DatabasePersister:
     """Defines DatabasePersister Class."""
 
-    def __init__(self):
-        """Load the database configuration."""
-        with open("config/database.yaml", "r") as f:
-            self._config = yaml.safe_load(f)["database"]
+    def __init__(self, config: dict):
+        """Initialize the database configuration."""
+        self._config = config
+
 
     def connect(self):
         """Connect to the MySQL database."""
         return mysql.connector.connect(**self._config)
 
-    def save_expense(self, expense:dict)->None:
+
+    def save_expense(self, expense: dict) -> None:
         """Save an expense to the database."""
         connection = self.connect()
         cursor = connection.cursor()
@@ -48,7 +49,8 @@ class DatabasePersister:
         cursor.close()
         connection.close()
 
-    def print_expenses(self)->None:
+
+    def print_expenses(self) -> None:
         """Print expenses from the database."""
         connection = self.connect()
         cursor = connection.cursor()
@@ -69,7 +71,8 @@ class DatabasePersister:
         cursor.close()
         connection.close()
 
-    def filter_by_category(self, category:str)->None:
+
+    def filter_by_category(self, category: str) -> None:
         """Filter expenses by category."""
         connection = self.connect()
         cursor = connection.cursor()
@@ -92,7 +95,10 @@ class DatabasePersister:
         cursor.close()
         connection.close()
 
-    def filter_by_date_range(self, start_date:str, end_date:str)->None:
+
+    def filter_by_date_range(
+        self, start_date: str, end_date: str
+    ) -> None:
         """Filter expenses by date range."""
         connection = self.connect()
         cursor = connection.cursor()
@@ -115,7 +121,10 @@ class DatabasePersister:
         cursor.close()
         connection.close()
 
-    def filter_by_date_and_category(self, start_date:str, end_date:str, category:str)->None:
+
+    def filter_by_date_and_category(
+        self, start_date: str, end_date: str, category: str
+    ) -> None:
         """Filter expenses by date range and category."""
         connection = self.connect()
         cursor = connection.cursor()
@@ -139,7 +148,8 @@ class DatabasePersister:
         cursor.close()
         connection.close()
 
-    def export_expenses(self, filename:str)->None:
+
+    def export_expenses(self, filename: str) -> None:
         """Export database expenses to a CSV file."""
         expenses = []
         connection = self.connect()

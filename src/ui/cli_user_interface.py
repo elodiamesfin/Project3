@@ -6,9 +6,9 @@ from application.expense_tracker import ExpenseTracker
 class CliUserInterface:
     """Defines CliUserInterface Class."""
 
-    def __init__(self):
+    def __init__(self, config: dict):
         """Initialize the Expense Tracker user interface."""
-        self._expense_tracker = ExpenseTracker()
+        self._expense_tracker = ExpenseTracker(config)
 
 
     def run(self) -> None:

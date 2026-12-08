@@ -7,9 +7,10 @@ from persistence.database_persister import DatabasePersister
 class ExpenseTracker:
     """Defines ExpenseTracker Class."""
 
-    def __init__(self):
-        """Initialize the file persister."""
+    def __init__(self, config: dict):
+        """Initialize the file persister and database configuration."""
         self._file_persister = FilePersister()
+        self._config = config
 
     def create_expense_file(self, filename:str)->None:
         """Create a new expense file."""
@@ -20,11 +21,11 @@ class ExpenseTracker:
         if storage == "1":
             self._file_persister.save_expense(expense)
         elif storage == "2":
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.save_expense(expense)
         elif storage == "3":
             self._file_persister.save_expense(expense)
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.save_expense(expense)
         else:
             print("Invalid storage option.")
@@ -38,7 +39,7 @@ class ExpenseTracker:
         if source == "1":
             self._file_persister.print_expenses()
         elif source == "2":
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.print_expenses()
         else:
             print("Invalid source option.")
@@ -48,7 +49,7 @@ class ExpenseTracker:
         if source == "1":
             self._file_persister.filter_by_category(category)
         elif source == "2":
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.filter_by_category(category)
         else:
             print("Invalid source option.")
@@ -58,7 +59,7 @@ class ExpenseTracker:
         if source == "1":
             self._file_persister.filter_by_date_range(start_date, end_date)
         elif source == "2":
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.filter_by_date_range(start_date, end_date)
         else:
             print("Invalid source option.")
@@ -68,7 +69,7 @@ class ExpenseTracker:
         if source == "1":
             self._file_persister.export_expenses(filename)
         elif source == "2":
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.export_expenses(filename)
         else:
             print("Invalid source option.")
@@ -78,7 +79,7 @@ class ExpenseTracker:
         if source == "1":
             self._file_persister.filter_by_date_and_category(start_date, end_date, category)
         elif source == "2":
-            database_persister = DatabasePersister()
+            database_persister = DatabasePersister(self._config)
             database_persister.filter_by_date_and_category(start_date, end_date, category)
         else:
             print("Invalid source option.")
